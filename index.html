@@ -1,35 +1,164 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عالم علوشه وزهوشه ❤️</title>
+
 <style>
-body {
-  background: #180d24;
-  color: white;
-  text-align: center;
-  font-family: Arial;
-  padding: 25px;
+* {
+  box-sizing: border-box;
 }
-h1 { color: pink; }
-button {
-  background: #ff4f91;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  text-align: center;
   color: white;
-  border: 0;
-  padding: 15px;
+  background: linear-gradient(135deg, #ff9ecf, #b58aff, #ffc1df);
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 55px 20px;
+}
+
+h1 {
+  font-size: 32px;
+  color: #fff;
+  text-shadow: 2px 3px 8px #a04480;
+}
+
+.subtitle {
+  font-size: 19px;
+  line-height: 2;
+}
+
+.heart {
+  font-size: 65px;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.25); }
+}
+
+.card {
+  background: rgba(255,255,255,0.25);
+  padding: 25px;
+  border-radius: 25px;
+  margin: 25px auto;
+  max-width: 450px;
+  box-shadow: 0 8px 25px #9b4d9b55;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
   margin: 10px;
-  border-radius: 15px;
   font-size: 18px;
+  background: #ff4f9a;
+  color: white;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+#message {
+  font-size: 21px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+footer {
+  padding: 25px;
+  font-size: 15px;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  animation: rise 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 </style>
 </head>
+
 <body>
-<h1>🥰 عالم علوشه وزهوشه 🥰</h1>
-<h2>عالمنا الخاص ❤️</h2>
-<p>أحلى مكان يجمعنا</p>
-<button onclick="alert('أحبك يا زهوشه ❤️')">رسالة حب 💌</button>
-<button onclick="alert('منو يحب الثاني أكثر؟ 😍')">لعبة الحب 💕</button>
-<button onclick="alert('إنتِ أجمل صدفة بحياتي 🥹')">مفاجأة 🎁</button>
+
+<div class="container">
+
+  <div class="heart">❤️</div>
+
+  <h1>عالم علوشه وزهوشه 🥰</h1>
+
+  <p class="subtitle">
+    أهلاً وسهلاً بعالم مليان حب وفرح
+    <br>
+    هنا تبدأ أجمل الحكايات 💕
+  </p>
+
+  <div class="card">
+    <h2>إلى علوشه وزهوشه 🌸</h2>
+
+    <p>
+      أنتم أجمل حكاية وأحلى ابتسامة،
+      وهذا العالم الصغير إلكم وحدكم ❤️
+    </p>
+
+    <button onclick="showLove()">
+      اضغط للمفاجأة 🎁
+    </button>
+
+    <div id="message"></div>
+  </div>
+
+  <div class="card">
+    <h2>رسالة حب 💌</h2>
+    <p>
+      كل قلب يحتاج مكاناً جميلاً،
+      وهذا المكان صنعناه بالحب ❤️
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  صُنع بكل الحب ❤️ لعالم علوشه وزهوشه
+</footer>
+
+<script>
+function showLove() {
+  document.getElementById("message").innerHTML =
+    "مفاجأة! 🥰💕 أنتم أجمل شيء في هذا العالم! ❤️🌹";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 600);
+</script>
+
 </body>
 </html>
